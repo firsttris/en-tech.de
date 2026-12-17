@@ -1,0 +1,40 @@
+---
+import Icon from "./Icon.astro";
+import { firma } from "../data/firma";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const start = `${base}/`;
+const links = [
+  { href: `${start}#leistungen`, text: "Leistungen" },
+  { href: `${start}#ablauf`, text: "Ablauf" },
+  { href: `${start}#ueber-uns`, text: "Über uns" },
+  { href: `${start}#kontakt`, text: "Kontakt" },
+];
+---
+
+<header class="kopf">
+  <div class="rahmen kopf-innen">
+    <a class="marke" href={start} aria-label="EnTech – zur Startseite">
+      <span class="marke-zeichen" aria-hidden="true">E</span>
+      <span class="marke-text">EnTech<small>Heizung · Bad · Energie</small></span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <input type="checkbox" id="menue" class="menue-schalter" />
+      <label for="menue" class="menue-knopf" aria-label="Menü öffnen"><span></span></label>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
+      </ul>
+    </nav>
+    <a class="knopf knopf-klein" href={firma.telefonLink}>
+      <Icon name="telefon" size={18} /><span>{firma.telefon}</span>
+    </a>
+  </div>
+</header>
+<script>
+  // Menü nach Klick auf einen Link schließen (Handy)
+  document.querySelectorAll(".nav a").forEach((a) =>
+    a.addEventListener("click", () => {
+      const s = document.getElementById("menue") as HTMLInputElement | null;
+      if (s) s.checked = false;
+    }),
+  );
+</script>

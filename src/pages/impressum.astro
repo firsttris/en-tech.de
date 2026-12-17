@@ -1,0 +1,62 @@
+---
+import Basis from "../layouts/Basis.astro";
+import { firma } from "../data/firma";
+---
+
+<Basis titel="Impressum – EnTech GmbH" beschreibung="Impressum der EnTech GmbH, Bühl.">
+  <section class="rechtlich">
+    <div class="rahmen">
+      <h1>Impressum</h1>
+      <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+      <dl>
+        <dt>Anbieter</dt>
+        <dd>{firma.name}<br />{firma.strasse}<br />{firma.ort}</dd>
+        <dt>Vertreten durch</dt>
+        <dd>Geschäftsführer {firma.titel} {firma.inhaber}</dd>
+        <dt>Telefon</dt>
+        <dd><a href={firma.telefonLink}>{firma.telefon}</a></dd>
+        <dt>Telefax</dt>
+        <dd>{firma.fax}</dd>
+        {firma.email && <dt>E-Mail</dt>}
+        {firma.email && <dd><a href={`mailto:${firma.email}`}>{firma.email}</a></dd>}
+        <dt>Registereintrag</dt>
+        <dd>{firma.register}</dd>
+        <dt>USt-IdNr.</dt>
+        <dd>{firma.ustId} (gemäß § 27 a Umsatzsteuergesetz)</dd>
+      </dl>
+
+      <h2>Berufsrechtliche Angaben</h2>
+      <dl>
+        <dt>Berufsbezeichnung</dt>
+        <dd>{firma.beruf} (verliehen in Deutschland)</dd>
+        <dt>Zuständige Kammer</dt>
+        <dd>{firma.kammer}</dd>
+        <dt>Berufsrechtliche Regelungen</dt>
+        <dd>Handwerksordnung, Anlage A Nr. 24, einsehbar unter <a href="https://www.gesetze-im-internet.de/hwo/" rel="noopener">gesetze-im-internet.de/hwo</a></dd>
+      </dl>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+      <h2>Haftung für Inhalte</h2>
+      <p>
+        Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte
+        können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den
+        allgemeinen Gesetzen verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir diese Inhalte umgehend.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist
+        stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir
+        derartige Links umgehend.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Die Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und
+        jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung der {firma.name}.
+      </p>
+    </div>
+  </section>
+</Basis>

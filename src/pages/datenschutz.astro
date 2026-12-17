@@ -1,0 +1,56 @@
+---
+import Basis from "../layouts/Basis.astro";
+import { firma } from "../data/firma";
+---
+
+<Basis titel="Datenschutz – EnTech GmbH" beschreibung="Datenschutzerklärung der EnTech GmbH, Bühl.">
+  <section class="rechtlich">
+    <div class="rahmen">
+      <h1>Datenschutzerklärung</h1>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        {firma.name}, {firma.strasse}, {firma.ort}<br />
+        Vertreten durch den Geschäftsführer {firma.inhaber}<br />
+        Telefon {firma.telefon}{firma.email && <>, E-Mail <a href={`mailto:${firma.email}`}>{firma.email}</a></>}
+      </p>
+
+      <h2>2. Grundsätzliches</h2>
+      <p>
+        Diese Website verwendet keine Cookies, keine Analyse- oder Trackingwerkzeuge und keine eingebundenen Inhalte Dritter. Schriften
+        und alle übrigen Bestandteile werden von unserem eigenen Webangebot geladen.
+      </p>
+
+      <h2>3. Hosting und Server-Protokolle</h2>
+      <p>
+        Die Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA).
+        Beim Aufruf der Seiten verarbeitet der Anbieter technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Abrufs,
+        aufgerufene Seite und Browserangaben, um die Seiten auszuliefern und die Sicherheit des Dienstes zu gewährleisten.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung).
+        Dabei kann eine Übermittlung in die USA stattfinden; GitHub ist nach dem EU-US Data Privacy Framework zertifiziert.
+        Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.
+      </p>
+
+      <h2>4. Kontaktaufnahme</h2>
+      <p>
+        Wenn Sie uns anrufen, ein Fax senden oder schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu bearbeiten (Art. 6 Abs. 1
+        lit. b DSGVO bei vertragsbezogenen Anfragen, sonst lit. f). Wir löschen die Daten, wenn sie nicht mehr erforderlich sind und
+        keine gesetzlichen Aufbewahrungspflichten bestehen.
+      </p>
+
+      <h2>5. Links zu anderen Anbietern</h2>
+      <p>
+        Der Link „Auf der Karte zeigen“ führt zu OpenStreetMap. Erst wenn Sie ihn anklicken, werden Daten an diesen Anbieter übertragen;
+        dort gilt dessen Datenschutzerklärung.
+      </p>
+
+      <h2>6. Ihre Rechte</h2>
+      <p>
+        Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung
+        (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21).
+        Wenden Sie sich dazu an die oben genannte Stelle. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren,
+        zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.
+      </p>
+    </div>
+  </section>
+</Basis>

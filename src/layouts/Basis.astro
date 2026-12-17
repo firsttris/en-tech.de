@@ -1,0 +1,76 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/manrope";
+import "../styles/global.css";
+import Kopf from "../components/Kopf.astro";
+import Fuss from "../components/Fuss.astro";
+import { firma } from "../data/firma";
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+}
+const { titel, beschreibung = "EnTech GmbH in Bühl: Wärmepumpen, Heizungsmodernisierung und Badsanierung aus einer Hand. Beratung, Planung, Einbau und Kundendienst." } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const kanonisch = new URL(Astro.url.pathname, Astro.site);
+const strukturiert = {
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  name: firma.name,
+  telephone: "+49 7223 5452",
+  faxNumber: "+49 7223 8006611",
+  address: { "@type": "PostalAddress", streetAddress: firma.strasse, postalCode: "77815", addressLocality: "Bühl", addressCountry: "DE" },
+  areaServed: firma.region,
+  url: kanonisch.origin + base + "/",
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="canonical" href={kanonisch} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#0c2a36" />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <script type="application/ld+json" set:html={JSON.stringify(strukturiert)} />
+  </head>
+  <body>
+    <a class="springen" href="#inhalt">Zum Inhalt springen</a>
+    <Kopf />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Fuss />
+    <script>
+      // Sanftes Einblenden beim Scrollen (nur wenn keine reduzierte Bewegung gewünscht ist)
+      const els = document.querySelectorAll<HTMLElement>("[data-einblenden]");
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("bewegung");
+        const io = new IntersectionObserver(
+          (eintraege) => {
+            for (const e of eintraege) {
+              if (e.isIntersecting) {
+                e.target.classList.add("sichtbar");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+      // Kopfzeile mit Schatten, sobald gescrollt wurde
+      const kopf = document.querySelector(".kopf");
+      const pruefen = () => kopf?.classList.toggle("gescrollt", scrollY > 8);
+      addEventListener("scroll", pruefen, { passive: true });
+      pruefen();
+    </script>
+  </body>
+</html>
