@@ -1,0 +1,32 @@
+---
+/**
+ * Wortmarke EnTech, nachgezeichnet nach dem Logo der bisherigen Seite
+ * (dort nur als 190 px breite Grafik vorhanden). Farben aus dem Original.
+ */
+interface Props {
+  hoehe?: number;
+  /** Für dunkle Flächen: „TECH“ in Weiß statt Blau */
+  hell?: boolean;
+}
+const { hoehe = 30, hell = false } = Astro.props;
+---
+
+<svg class="logo" viewBox="0 0 490 100" height={hoehe} role="img" aria-label="EnTech">
+  <g fill="#c5262b">
+    <path d="M0 0h62v23H30v16h28v22H30v16h32v23H0z" />
+    <path d="M70 0h33l17 44V22h30v78h-32l-18-45v45H70z" />
+  </g>
+  <g fill={hell ? "#ffffff" : "#346ca7"}>
+    <path d="M120 0h86v16h-34v84h-18V16h-34z" />
+    <path d="M220 0h58v16h-40v26h34v16h-34v26h42v16h-60z" />
+    <path d="M410 0h18v42h44V0h18v100h-18V58h-44v42h-18z" />
+  </g>
+  <path d="M377.400 22.600A41 41 0 1 0 377.400 77.400" fill="none" stroke={hell ? "#ffffff" : "#346ca7"} stroke-width="18" />
+</svg>
+
+<style>
+  .logo {
+    display: block;
+    width: auto;
+  }
+</style>

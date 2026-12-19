@@ -2,6 +2,7 @@
 export const firma = {
   name: "EnTech GmbH",
   kurz: "EnTech",
+  slogan: "Mehr Bad. Mehr Wärme.",
   inhaber: "Markus Kohler",
   titel: "Dipl.-Ing. (FH)",
   strasse: "Steinfeldweg 35",
@@ -10,7 +11,7 @@ export const firma = {
   telefon: "07223 5452",
   telefonLink: "tel:+4972235452",
   fax: "07223 8006611",
-  // TODO: E-Mail-Adresse von EnTech eintragen (auf der alten Seite nur als Bild)
+  // OFFEN: E-Mail-Adresse von EnTech eintragen (auf der alten Seite nur als Bild). Solange leer, wird sie nirgends angezeigt.
   email: "" as string,
   ustId: "DE253469927",
   register: "Amtsgericht Mannheim, HRB 707238",

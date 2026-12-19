@@ -1,0 +1,55 @@
+---
+/** Ein Foto aus src/assets/fotos, in mehreren Größen und modernen Formaten ausgeliefert. */
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  /** Dateiname ohne Endung */
+  name: string;
+  alt: string;
+  /** CSS-Angabe, wie breit das Bild im Layout erscheint */
+  sizes: string;
+  /** Seitenverhältnis für einen festen Zuschnitt, z. B. "4 / 3" */
+  format?: string;
+  /** Für Bilder im ersten Bildschirm */
+  sofort?: boolean;
+  class?: string;
+}
+const { name, alt, sizes, format, sofort = false, class: klasse } = Astro.props;
+const alle = import.meta.glob<{ default: ImageMetadata }>("../assets/fotos/*.jpg", { eager: true });
+const treffer = alle[`../assets/fotos/${name}.jpg`];
+if (!treffer) throw new Error(`Foto „${name}“ fehlt in src/assets/fotos`);
+const bild = treffer.default;
+const stufen = [360, 600, 900, 1200].filter((b) => b <= bild.width);
+const breiten = stufen.length ? stufen : [bild.width];
+---
+
+<div class:list={["foto", klasse]} style={format ? `aspect-ratio:${format}` : undefined}>
+  <Picture
+    src={bild}
+    alt={alt}
+    widths={breiten}
+    sizes={sizes}
+    formats={["avif", "webp"]}
+    loading={sofort ? "eager" : "lazy"}
+    fetchpriority={sofort ? "high" : undefined}
+    decoding="async"
+  />
+</div>
+
+<style>
+  .foto {
+    overflow: hidden;
+    background: var(--linie);
+    border-radius: var(--radius);
+  }
+  .foto :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

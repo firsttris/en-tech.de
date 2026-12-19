@@ -1,0 +1,93 @@
+---
+import { leistungen } from "../../data/inhalte";
+---
+
+<section id="leistungen" class="abschnitt">
+  <div class="rahmen raster">
+    <header class="kopfspalte">
+      <h2>Was wir für Sie bauen</h2>
+      <p class="vorspann">
+        Wir beraten unabhängig vom Energieträger: Entscheidend ist, was zu Ihrem Haus, Ihrem Verbrauch und Ihrem Budget passt.
+      </p>
+    </header>
+
+    <ol class="liste">
+      {
+        leistungen.map((l, i) => (
+          <li>
+            <span class="nummer" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{l.titel}</h3>
+              <p class="zeile">{l.zeile}</p>
+            </div>
+            <p class="text">{l.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .raster {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 40px var(--spalte);
+    align-items: start;
+  }
+  .kopfspalte {
+    position: sticky;
+    top: calc(var(--kopf-hoehe) + 40px);
+  }
+
+  .liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--tinte);
+  }
+  .liste li {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 5fr) minmax(0, 7fr);
+    gap: 6px 20px;
+    align-items: baseline;
+    padding-block: clamp(20px, 2.4vw, 30px);
+    border-bottom: 1px solid var(--linie);
+  }
+  .nummer {
+    color: var(--rot);
+    font-family: var(--titelschrift);
+    font-stretch: 88%;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-size: clamp(1.4rem, 2.1vw, 1.75rem);
+  }
+  .zeile {
+    margin-top: 4px;
+    color: var(--leise);
+    font-size: 1rem;
+  }
+  .text {
+    margin: 0;
+  }
+
+  @media (max-width: 1000px) {
+    .raster {
+      grid-template-columns: 1fr;
+    }
+    .kopfspalte {
+      position: static;
+    }
+  }
+  @media (max-width: 640px) {
+    .liste li {
+      grid-template-columns: 2.4rem 1fr;
+    }
+    .text {
+      grid-column: 2;
+      margin-top: 6px;
+    }
+  }
+</style>
