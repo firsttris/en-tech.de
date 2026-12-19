@@ -20,7 +20,7 @@ const alle = import.meta.glob<{ default: ImageMetadata }>("../assets/fotos/*.jpg
 const treffer = alle[`../assets/fotos/${name}.jpg`];
 if (!treffer) throw new Error(`Foto „${name}“ fehlt in src/assets/fotos`);
 const bild = treffer.default;
-const stufen = [360, 600, 900, 1200].filter((b) => b <= bild.width);
+const stufen = [360, 600, 900, 1200, 1600].filter((b) => b <= bild.width);
 const breiten = stufen.length ? stufen : [bild.width];
 ---
 
