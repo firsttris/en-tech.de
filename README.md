@@ -48,7 +48,8 @@ in `inhalte.ts` bzw. im jeweiligen Abschnitt eintragen. Ein gleichnamiges Bild e
       mehr angeboten (Öl)?
 - [ ] **Eckdaten:** Gründungsjahr, Zahl der Mitarbeiter, Meisterbetrieb, Herstellerpartner, Einzugsgebiet.
       Verzeichnisse im Netz nennen 2010 und 10 bzw. 20 Mitarbeiter, das ist unbestätigt und steht deshalb nicht auf der Seite.
-- [ ] **E-Mail-Adresse** (in `firma.ts` eintragen, erscheint dann automatisch in Kontakt, Fußzeile und Impressum)
+- [ ] **E-Mail-Adresse** (in `firma.ts` eintragen, erscheint dann automatisch in Kontakt, Job-Bereich, Fußzeile und
+      Impressum). Solange sie fehlt, nennt der Job-Bereich für Bewerbungen nur den Postweg.
 - [ ] **Öffnungszeiten** und Erreichbarkeit bei Störungen
 - [ ] **Logo als Originaldatei** (Vektor), falls vorhanden. Sonst die Nachzeichnung freigeben lassen.
 - [ ] **Neue Fotos:** Team, Fahrzeuge, aktuelle Anlagen, vor allem fertige Bäder (bisher gibt es nur eine Dusche).
