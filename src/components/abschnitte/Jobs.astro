@@ -1,0 +1,135 @@
+---
+import Icon from "../Icon.astro";
+import { firma } from "../../data/firma";
+import { stellen } from "../../data/inhalte";
+---
+
+<section id="jobs" class="abschnitt abschnitt--nacht">
+  <div class="rahmen raster">
+    <div>
+      <p class="klein marke">Arbeiten bei EnTech</p>
+      <h2>Handwerk, das gebraucht wird.</h2>
+      <p class="vorspann">
+        Wärmepumpen, moderne Heizungen, neue Bäder: Unsere Arbeit ist gefragt, heute und in zwanzig Jahren. Dafür suchen wir
+        Leute, die gern sauber arbeiten und am Abend sehen wollen, was sie gebaut haben.
+      </p>
+
+      <ul class="gruende">
+        <li>
+          <h3>Abwechslung</h3>
+          <p>Wärmepumpe, Pellets, Brennwert, Solar, Bad. Bei uns gleicht keine Baustelle der anderen.</p>
+        </li>
+        <li>
+          <h3>Kurze Wege</h3>
+          <p>Der Chef ist Ingenieur, kennt jede Anlage und ist direkt ansprechbar.</p>
+        </li>
+        <li>
+          <h3>In der Region</h3>
+          <p>Unsere Baustellen liegen in {firma.region}.</p>
+        </li>
+      </ul>
+    </div>
+
+    <aside class="bewerben">
+      {
+        stellen.length > 0 && (
+          <>
+            <h3>Wir suchen</h3>
+            <ul class="stellen">
+              {stellen.map((s) => (
+                <li>
+                  <strong>{s.titel}</strong>
+                  <span>{s.zusatz}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+      <p class="hinweis">
+        Ein Anruf genügt, ohne Anschreiben und ohne Lebenslauf. Fragen Sie nach {firma.inhaber}.
+      </p>
+      <a class="knopf" href={firma.telefonLink}><Icon name="telefon" size={18} /> {firma.telefon}</a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .raster {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .marke {
+    margin-bottom: 14px;
+    color: #f0a3a6;
+  }
+
+  .gruende {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px var(--spalte);
+    margin: clamp(36px, 5vw, 64px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gruende li {
+    padding-top: 16px;
+    border-top: 1px solid var(--linie-nacht);
+  }
+  .gruende h3 {
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+  }
+  .gruende p {
+    font-size: 1.02rem;
+  }
+
+  .bewerben {
+    padding: clamp(24px, 3vw, 36px);
+    background: var(--weiss);
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+  .bewerben h3 {
+    color: var(--tinte);
+  }
+  .stellen {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--tinte);
+  }
+  .stellen li {
+    display: flex;
+    flex-direction: column;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--linie);
+    line-height: 1.35;
+  }
+  .stellen strong {
+    color: var(--tinte);
+  }
+  .stellen span {
+    color: var(--leise);
+    font-size: 1rem;
+  }
+  .hinweis {
+    margin-block: 20px;
+  }
+  .bewerben .knopf {
+    width: 100%;
+  }
+
+  @media (max-width: 1000px) {
+    .raster {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .gruende {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

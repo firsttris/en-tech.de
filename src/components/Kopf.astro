@@ -1,40 +1,221 @@
 ---
 import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 import { firma } from "../data/firma";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const start = `${base}/`;
 const links = [
   { href: `${start}#leistungen`, text: "Leistungen" },
-  { href: `${start}#ablauf`, text: "Ablauf" },
-  { href: `${start}#ueber-uns`, text: "Über uns" },
+  { href: `${start}#referenzen`, text: "Referenzen" },
+  { href: `${start}#betrieb`, text: "Betrieb" },
+  { href: `${start}#jobs`, text: "Jobs" },
   { href: `${start}#kontakt`, text: "Kontakt" },
 ];
 ---
 
 <header class="kopf">
   <div class="rahmen kopf-innen">
-    <a class="marke" href={start} aria-label="EnTech – zur Startseite">
-      <span class="marke-zeichen" aria-hidden="true">E</span>
-      <span class="marke-text">EnTech<small>Heizung · Bad · Energie</small></span>
+    <a class="marke" href={start} aria-label={`${firma.name} – zur Startseite`}>
+      <Logo hoehe={28} />
+      <span class="marke-slogan">{firma.slogan}</span>
     </a>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <input type="checkbox" id="menue" class="menue-schalter" />
-      <label for="menue" class="menue-knopf" aria-label="Menü öffnen"><span></span></label>
+
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">
+      <span class="menue-balken" aria-hidden="true"></span>
+      <span class="nur-vorlesen">Menü</span>
+    </button>
+
+    <nav id="hauptmenue" class="nav" aria-label="Hauptnavigation">
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
       </ul>
     </nav>
-    <a class="knopf knopf-klein" href={firma.telefonLink}>
-      <Icon name="telefon" size={18} /><span>{firma.telefon}</span>
+
+    <a class="kopf-telefon" href={firma.telefonLink}>
+      <Icon name="telefon" size={18} />
+      <span>{firma.telefon}</span>
     </a>
   </div>
 </header>
+
 <script>
-  // Menü nach Klick auf einen Link schließen (Handy)
-  document.querySelectorAll(".nav a").forEach((a) =>
-    a.addEventListener("click", () => {
-      const s = document.getElementById("menue") as HTMLInputElement | null;
-      if (s) s.checked = false;
-    }),
-  );
+  const knopf = document.querySelector<HTMLButtonElement>(".menue-knopf");
+  const nav = document.getElementById("hauptmenue");
+  if (knopf && nav) {
+    const setzen = (offen: boolean) => {
+      knopf.setAttribute("aria-expanded", String(offen));
+      nav.toggleAttribute("data-offen", offen);
+    };
+    knopf.addEventListener("click", () => setzen(knopf.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) setzen(false);
+    });
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && knopf.getAttribute("aria-expanded") === "true") {
+        setzen(false);
+        knopf.focus();
+      }
+    });
+  }
 </script>
+
+<style>
+  .kopf {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--papier);
+    border-bottom: 1px solid var(--linie);
+  }
+  .kopf-innen {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 40px);
+    height: var(--kopf-hoehe);
+  }
+
+  .marke {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-right: auto;
+    text-decoration: none;
+  }
+  .marke-slogan {
+    padding: 2px 6px 1px;
+    background: #1a1a1a;
+    color: var(--weiss);
+    font-family: var(--titelschrift);
+    font-stretch: 80%;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: clamp(18px, 2.4vw, 34px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav a {
+    display: block;
+    padding-block: 10px;
+    color: var(--tinte);
+    font-family: var(--titelschrift);
+    font-stretch: 92%;
+    font-size: 1rem;
+    font-weight: 550;
+    text-decoration: none;
+    background: linear-gradient(var(--rot), var(--rot)) left bottom 4px / 0 2px no-repeat;
+    transition: background-size 0.2s;
+  }
+  .nav a:hover {
+    background-size: 100% 2px;
+  }
+
+  .kopf-telefon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--tinte);
+    font-family: var(--titelschrift);
+    font-stretch: 92%;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .kopf-telefon :global(.icon) {
+    color: var(--rot);
+  }
+  .kopf-telefon:hover {
+    color: var(--rot);
+  }
+
+  .menue-knopf {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    :root {
+      --kopf-hoehe: 68px;
+    }
+    .kopf-telefon {
+      display: none; /* am Handy übernimmt die Anrufleiste am unteren Rand */
+    }
+    .menue-knopf {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-right: -12px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--tinte);
+      cursor: pointer;
+    }
+    .menue-balken,
+    .menue-balken::before,
+    .menue-balken::after {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.2s;
+    }
+    .menue-balken {
+      position: relative;
+    }
+    .menue-balken::before,
+    .menue-balken::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+    .menue-balken::before {
+      top: -7px;
+    }
+    .menue-balken::after {
+      top: 7px;
+    }
+    [aria-expanded="true"] .menue-balken {
+      background: transparent;
+    }
+    [aria-expanded="true"] .menue-balken::before {
+      transform: translateY(7px) rotate(45deg);
+    }
+    [aria-expanded="true"] .menue-balken::after {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .nav {
+      display: none;
+      position: absolute;
+      inset: var(--kopf-hoehe) 0 auto 0;
+      padding: 4px var(--rand) 20px;
+      background: var(--papier);
+      border-bottom: 1px solid var(--linie);
+    }
+    .nav[data-offen] {
+      display: block;
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav a {
+      padding-block: 14px;
+      border-bottom: 1px solid var(--linie);
+      font-size: 1.25rem;
+      background: none;
+    }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import Icon from "../Icon.astro";
+import { firma } from "../../data/firma";
+---
+
+<section id="kontakt" class="abschnitt">
+  <div class="rahmen raster">
+    <div>
+      <h2>Rufen Sie uns an.</h2>
+      <p class="vorspann">Wir besprechen Ihr Vorhaben und vereinbaren einen Termin bei Ihnen vor Ort.</p>
+      <a class="nummer" href={firma.telefonLink}>{firma.telefon}</a>
+    </div>
+
+    <dl class="angaben">
+      <div>
+        <dt class="klein">Anschrift</dt>
+        <dd>
+          {firma.name}<br />{firma.strasse}<br />{firma.ort}
+          <a class="pfeillink" href={firma.kartenLink} target="_blank" rel="noopener">
+            Auf der Karte zeigen <Icon name="pfeil" size={18} />
+          </a>
+        </dd>
+      </div>
+      {
+        firma.email && (
+          <div>
+            <dt class="klein">E-Mail</dt>
+            <dd>
+              <a href={`mailto:${firma.email}`}>{firma.email}</a>
+            </dd>
+          </div>
+        )
+      }
+      <div>
+        <dt class="klein">Telefax</dt>
+        <dd>{firma.fax}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .raster {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px var(--spalte);
+    align-items: end;
+  }
+  .nummer {
+    display: inline-block;
+    margin-top: clamp(20px, 3vw, 36px);
+    color: var(--rot);
+    font-family: var(--titelschrift);
+    font-stretch: 80%;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nummer:hover {
+    color: var(--rot-dunkel);
+  }
+
+  .angaben {
+    margin: 0;
+    border-top: 2px solid var(--tinte);
+  }
+  .angaben div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--linie);
+  }
+  .angaben dt {
+    padding-top: 0.35em;
+    color: var(--leise);
+  }
+  .angaben dd {
+    margin: 0;
+    color: var(--tinte);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .angaben .pfeillink {
+    display: flex;
+    width: fit-content;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .raster {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

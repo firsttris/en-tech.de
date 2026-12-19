@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 import { firma } from "../data/firma";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const jahr = new Date().getFullYear();
@@ -7,16 +8,66 @@ const jahr = new Date().getFullYear();
 <footer class="fuss">
   <div class="rahmen fuss-innen">
     <div>
-      <strong>{firma.name}</strong>
-      <p>{firma.strasse}<br />{firma.ort}</p>
+      <Logo hoehe={24} hell />
+      <p class="fuss-zeile">{firma.beruf} · {firma.region}</p>
     </div>
-    <div>
-      <p>Telefon <a href={firma.telefonLink}>{firma.telefon}</a><br />Telefax {firma.fax}</p>
-    </div>
+    <address>
+      {firma.name}<br />{firma.strasse}<br />{firma.ort}
+    </address>
+    <p>
+      Telefon <a href={firma.telefonLink}>{firma.telefon}</a><br />
+      Telefax {firma.fax}
+      {firma.email && <><br /><a href={`mailto:${firma.email}`}>{firma.email}</a></>}
+    </p>
     <nav aria-label="Rechtliches">
       <a href={`${base}/impressum/`}>Impressum</a>
       <a href={`${base}/datenschutz/`}>Datenschutz</a>
     </nav>
   </div>
-  <div class="rahmen fuss-unten">© {jahr} {firma.name}</div>
+  <p class="rahmen fuss-unten">© {jahr} {firma.name}</p>
 </footer>
+
+<style>
+  .fuss {
+    padding: 56px 0 28px;
+    background: var(--nacht);
+    color: var(--text-nacht);
+    font-size: 1rem;
+  }
+  .fuss-innen {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+    gap: 32px var(--spalte);
+  }
+  .fuss-zeile {
+    margin-top: 14px;
+    max-width: 18em;
+  }
+  address {
+    font-style: normal;
+  }
+  .fuss a {
+    color: var(--weiss);
+  }
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fuss-unten {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linie-nacht);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 800px) {
+    .fuss-innen {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .fuss-innen {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

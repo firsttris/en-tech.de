@@ -1,0 +1,81 @@
+---
+import Foto from "../Foto.astro";
+import { firma } from "../../data/firma";
+---
+
+<section id="betrieb" class="abschnitt abschnitt--weiss">
+  <div class="rahmen raster">
+    <h2>Der Betrieb</h2>
+    <div class="inhalt">
+      <blockquote>
+        <p>
+          „Öl, Gas, Pellets oder Wärmepumpe? Selten war die Auswahl so groß wie heute. Mit einer ehrlichen, individuellen
+          Beratung stellen wir gemeinsam die Weichen, damit Sie Ihr Haus auch in vielen Jahren zuverlässig, bezahlbar und
+          klimafreundlich heizen.“
+        </p>
+      </blockquote>
+      <div class="person">
+        <Foto class="portraet" name="portraet" alt={`Portrait von ${firma.inhaber}`} sizes="88px" format="1" />
+        <p>
+          <strong>{firma.inhaber}</strong><br />
+          {firma.titel}, Geschäftsführer
+        </p>
+      </div>
+      <p class="anspruch">
+        Unser Anspruch ist handwerkliche Qualität und Zuverlässigkeit in allen Bereichen, von der Heizungsanlage bis zum
+        fertigen Bad. EnTech ist als {firma.beruf} bei der {firma.kammer} eingetragen.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .raster {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px var(--spalte);
+    align-items: start;
+  }
+  blockquote {
+    margin: 0;
+    padding-left: clamp(20px, 2.5vw, 32px);
+    border-left: 4px solid var(--rot);
+  }
+  blockquote p {
+    color: var(--tinte);
+    font-family: var(--titelschrift);
+    font-stretch: 92%;
+    font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+    font-weight: 550;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+  }
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 32px;
+    line-height: 1.4;
+  }
+  .person :global(.portraet) {
+    flex: none;
+    width: 88px;
+    border-radius: 50%;
+  }
+  .person strong {
+    color: var(--tinte);
+  }
+  .anspruch {
+    max-width: 38em;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--linie);
+    color: var(--leise);
+  }
+
+  @media (max-width: 900px) {
+    .raster {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import Foto from "../Foto.astro";
+import Icon from "../Icon.astro";
+import { waermepumpePunkte } from "../../data/inhalte";
+---
+
+<section id="waermepumpe" class="abschnitt abschnitt--weiss">
+  <div class="rahmen">
+    <div class="oben">
+      <div>
+        <h2>Eine Wärmepumpe ist so gut wie ihre Planung.</h2>
+        <p class="vorspann">
+          Kein anderes Heizsystem verlangt so viel Sorgfalt vom Planer. Erst die richtige Leistung, eine abgestimmte Hydraulik
+          und eine passend eingestellte Regelung machen aus dem Gerät eine sparsame Anlage. Darauf legen wir Wert, im Neubau
+          wie im Bestand.
+        </p>
+        <a class="pfeillink" href="#kontakt">Beratung zur Wärmepumpe <Icon name="pfeil" size={18} /></a>
+      </div>
+      <div class="bilder">
+        <Foto
+          name="waermepumpe-beet"
+          alt="Außengerät einer Wärmepumpe in einem bepflanzten Beet vor dem Haus"
+          sizes="(max-width: 900px) 60vw, 380px"
+          format="4 / 3"
+        />
+        <Foto
+          name="heizraum-waermepumpe"
+          alt="Heizraum mit Speicher und gedämmten Rohrleitungen"
+          sizes="(max-width: 900px) 40vw, 250px"
+          format="4 / 3"
+        />
+      </div>
+    </div>
+
+    <ol class="punkte">
+      {
+        waermepumpePunkte.map((p, i) => (
+          <li>
+            <span class="klein" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{p.titel}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .oben {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 40px var(--spalte);
+    align-items: end;
+  }
+  .pfeillink {
+    margin-top: 24px;
+  }
+  .bilder {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .punkte {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0 var(--spalte);
+    margin: clamp(48px, 6vw, 80px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .punkte li {
+    padding-top: 18px;
+    border-top: 2px solid var(--tinte);
+  }
+  .punkte .klein {
+    color: var(--rot);
+  }
+  .punkte h3 {
+    margin-block: 8px 8px;
+  }
+  .punkte p {
+    font-size: 1.05rem;
+    color: var(--leise);
+  }
+
+  @media (max-width: 900px) {
+    .oben {
+      grid-template-columns: 1fr;
+    }
+    .punkte {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 32px;
+    }
+  }
+  @media (max-width: 520px) {
+    .punkte {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

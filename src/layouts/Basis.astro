@@ -1,22 +1,27 @@
 ---
-import "@fontsource-variable/inter";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/source-sans-3";
 import "../styles/global.css";
 import Kopf from "../components/Kopf.astro";
 import Fuss from "../components/Fuss.astro";
+import Icon from "../components/Icon.astro";
 import { firma } from "../data/firma";
 
 interface Props {
   titel: string;
   beschreibung?: string;
 }
-const { titel, beschreibung = "EnTech GmbH in Bühl: Wärmepumpen, Heizungsmodernisierung und Badsanierung aus einer Hand. Beratung, Planung, Einbau und Kundendienst." } = Astro.props;
+const {
+  titel,
+  beschreibung = "EnTech GmbH in Bühl: Wärmepumpen, Heizungsmodernisierung und Bäder aus einer Hand. Beratung, Planung, Einbau und Kundendienst.",
+} = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const kanonisch = new URL(Astro.url.pathname, Astro.site);
 const strukturiert = {
   "@context": "https://schema.org",
   "@type": "HVACBusiness",
   name: firma.name,
+  slogan: firma.slogan,
   telephone: "+49 7223 5452",
   faxNumber: "+49 7223 8006611",
   address: { "@type": "PostalAddress", streetAddress: firma.strasse, postalCode: "77815", addressLocality: "Bühl", addressCountry: "DE" },
@@ -34,7 +39,7 @@ const strukturiert = {
     <meta name="description" content={beschreibung} />
     <link rel="canonical" href={kanonisch} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-    <meta name="theme-color" content="#0c2a36" />
+    <meta name="theme-color" content="#f6f4ee" />
     <meta property="og:title" content={titel} />
     <meta property="og:description" content={beschreibung} />
     <meta property="og:type" content="website" />
@@ -48,29 +53,40 @@ const strukturiert = {
       <slot />
     </main>
     <Fuss />
-    <script>
-      // Sanftes Einblenden beim Scrollen (nur wenn keine reduzierte Bewegung gewünscht ist)
-      const els = document.querySelectorAll<HTMLElement>("[data-einblenden]");
-      if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
-        document.documentElement.classList.add("bewegung");
-        const io = new IntersectionObserver(
-          (eintraege) => {
-            for (const e of eintraege) {
-              if (e.isIntersecting) {
-                e.target.classList.add("sichtbar");
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: "0px 0px -8% 0px" },
-        );
-        els.forEach((el) => io.observe(el));
-      }
-      // Kopfzeile mit Schatten, sobald gescrollt wurde
-      const kopf = document.querySelector(".kopf");
-      const pruefen = () => kopf?.classList.toggle("gescrollt", scrollY > 8);
-      addEventListener("scroll", pruefen, { passive: true });
-      pruefen();
-    </script>
+    <a class="anrufleiste" href={firma.telefonLink}>
+      <Icon name="telefon" size={20} />
+      <span>Anrufen: {firma.telefon}</span>
+    </a>
   </body>
 </html>
+
+<style>
+  /* Feste Anrufleiste am unteren Rand, nur auf schmalen Bildschirmen */
+  .anrufleiste {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .anrufleiste {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--rot);
+      color: var(--weiss);
+      font-family: var(--titelschrift);
+      font-stretch: 92%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+    }
+    body {
+      padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    }
+  }
+</style>
