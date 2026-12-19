@@ -4,18 +4,25 @@ import Foto from "../Foto.astro";
 
 <section id="bad" class="abschnitt abschnitt--weiss">
   <div class="rahmen raster">
-    <Foto
-      class="bild"
-      name="dusche-2"
-      alt="Dusche mit Glastrennwand, Brausestange und Ablagenische"
-      sizes="(max-width: 900px) 70vw, 400px"
-      format="3 / 4"
-    />
+    <div class="bilder">
+      <Foto
+        name="dusche-2"
+        alt="Dusche mit Glastrennwand, Brausestange und Ablagenische"
+        sizes="(max-width: 900px) 45vw, 290px"
+        format="3 / 4"
+      />
+      <Foto
+        name="dusche-3"
+        alt="Dusche mit Echtglas-Trennwand an der Badewanne"
+        sizes="(max-width: 900px) 45vw, 290px"
+        format="3 / 4"
+      />
+    </div>
     <div>
       <h2>Ihr Bad, geplant bis ins Detail.</h2>
       <p class="vorspann">
-        Ein Bad baut man für viele Jahre. Deshalb nehmen wir uns Zeit für die Planung: Was soll bleiben, was muss raus, wie
-        wird der Raum besser nutzbar? Danach setzen wir es handwerklich sauber um.
+        Ein Bad baut man für viele Jahre. Deshalb beginnt jedes Projekt mit der Frage, wie Sie den Raum nutzen wollen. Erst
+        dann geht es um Fliesen und Armaturen.
       </p>
       <ul class="punkte">
         <li>Beratung und Aufmaß bei Ihnen zu Hause</li>
@@ -29,16 +36,20 @@ import Foto from "../Foto.astro";
 <style>
   .raster {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: 40px clamp(32px, 7vw, 112px);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 40px var(--spalte);
     align-items: center;
+  }
+  .bilder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 1.6vw, 24px);
   }
   .punkte {
     margin: 32px 0 0;
     padding: 0;
     list-style: none;
     border-top: 2px solid var(--tinte);
-    max-width: 36em;
   }
   .punkte li {
     padding: 14px 0 14px 28px;
@@ -52,10 +63,6 @@ import Foto from "../Foto.astro";
   @media (max-width: 900px) {
     .raster {
       grid-template-columns: 1fr;
-    }
-    .raster :global(.bild) {
-      max-width: 420px;
-      order: 2;
     }
   }
 </style>

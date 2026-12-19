@@ -4,32 +4,25 @@ import Icon from "../Icon.astro";
 import { waermepumpePunkte } from "../../data/inhalte";
 ---
 
-<section id="waermepumpe" class="abschnitt abschnitt--weiss">
+<section id="waermepumpe" class="abschnitt abschnitt--nacht">
   <div class="rahmen">
     <div class="oben">
       <div>
+        <p class="klein marke">Unser Schwerpunkt</p>
         <h2>Eine Wärmepumpe ist so gut wie ihre Planung.</h2>
         <p class="vorspann">
           Kein anderes Heizsystem verlangt so viel Sorgfalt vom Planer. Erst die richtige Leistung, eine abgestimmte Hydraulik
-          und eine passend eingestellte Regelung machen aus dem Gerät eine sparsame Anlage. Darauf legen wir Wert, im Neubau
-          wie im Bestand.
+          und eine passend eingestellte Regelung machen aus dem Gerät eine sparsame Anlage. Wir bauen überwiegend
+          Wärmepumpen von WOLF ein, im Neubau wie im Bestand.
         </p>
         <a class="pfeillink" href="#kontakt">Beratung zur Wärmepumpe <Icon name="pfeil" size={18} /></a>
       </div>
-      <div class="bilder">
-        <Foto
-          name="waermepumpe-beet"
-          alt="Außengerät einer Wärmepumpe in einem bepflanzten Beet vor dem Haus"
-          sizes="(max-width: 900px) 60vw, 380px"
-          format="4 / 3"
-        />
-        <Foto
-          name="heizraum-waermepumpe"
-          alt="Heizraum mit Speicher und gedämmten Rohrleitungen"
-          sizes="(max-width: 900px) 40vw, 250px"
-          format="4 / 3"
-        />
-      </div>
+      <Foto
+        name="waermepumpe-beet"
+        alt="Außengerät einer Wärmepumpe in einem bepflanzten Beet vor dem Haus"
+        sizes="(max-width: 900px) 92vw, 600px"
+        format="4 / 3"
+      />
     </div>
 
     <ol class="punkte">
@@ -51,16 +44,14 @@ import { waermepumpePunkte } from "../../data/inhalte";
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: 40px var(--spalte);
-    align-items: end;
+    align-items: center;
+  }
+  .marke {
+    margin-bottom: 14px;
+    color: #f0a3a6;
   }
   .pfeillink {
     margin-top: 24px;
-  }
-  .bilder {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 12px;
-    align-items: end;
   }
 
   .punkte {
@@ -73,17 +64,16 @@ import { waermepumpePunkte } from "../../data/inhalte";
   }
   .punkte li {
     padding-top: 18px;
-    border-top: 2px solid var(--tinte);
+    border-top: 1px solid var(--linie-nacht);
   }
   .punkte .klein {
-    color: var(--rot);
+    color: #f0a3a6;
   }
   .punkte h3 {
     margin-block: 8px 8px;
   }
   .punkte p {
     font-size: 1.05rem;
-    color: var(--leise);
   }
 
   @media (max-width: 900px) {

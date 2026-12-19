@@ -6,8 +6,10 @@ import { referenzen } from "../../data/inhalte";
 <section id="referenzen" class="abschnitt">
   <div class="rahmen">
     <header class="einleitung">
-      <h2>Aus unseren Projekten</h2>
-      <p class="vorspann">Anlagen und Bäder, die wir geplant und eingebaut haben.</p>
+      <h2>Von uns gebaut</h2>
+      <p class="vorspann">
+        Keine Katalogbilder: Diese Anlagen haben wir geplant, eingebaut und in Betrieb genommen.
+      </p>
     </header>
 
     <ul class="wand">
@@ -15,7 +17,7 @@ import { referenzen } from "../../data/inhalte";
         referenzen.map((r) => (
           <li>
             <figure>
-              <Foto name={r.foto} alt={r.alt} format={r.hoch ? "4 / 5" : "4 / 3"} sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 390px" />
+              <Foto name={r.foto} alt={r.alt} format="4 / 3" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 390px" />
               <figcaption>
                 <span class="klein">{r.art}</span>
                 {r.titel}
@@ -32,18 +34,13 @@ import { referenzen } from "../../data/inhalte";
   .einleitung {
     margin-bottom: clamp(32px, 5vw, 64px);
   }
-
-  /* Mehrspaltiger Satz: Hoch- und Querformate behalten ihr Seitenverhältnis */
   .wand {
-    columns: 3;
-    column-gap: clamp(16px, 2.2vw, 28px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(28px, 3.5vw, 48px) clamp(16px, 2.2vw, 28px);
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .wand li {
-    break-inside: avoid;
-    margin-bottom: clamp(24px, 3vw, 40px);
   }
   figure {
     margin: 0;
@@ -63,12 +60,12 @@ import { referenzen } from "../../data/inhalte";
 
   @media (max-width: 1000px) {
     .wand {
-      columns: 2;
+      grid-template-columns: repeat(2, 1fr);
     }
   }
   @media (max-width: 600px) {
     .wand {
-      columns: 1;
+      grid-template-columns: 1fr;
     }
   }
 </style>

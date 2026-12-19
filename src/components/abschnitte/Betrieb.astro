@@ -1,30 +1,37 @@
 ---
-import Foto from "../Foto.astro";
 import { firma } from "../../data/firma";
 ---
 
 <section id="betrieb" class="abschnitt abschnitt--weiss">
   <div class="rahmen raster">
-    <h2>Der Betrieb</h2>
+    <h2>Ingenieurwissen und Handwerk in einem Betrieb.</h2>
     <div class="inhalt">
-      <blockquote>
-        <p>
-          „Öl, Gas, Pellets oder Wärmepumpe? Selten war die Auswahl so groß wie heute. Mit einer ehrlichen, individuellen
-          Beratung stellen wir gemeinsam die Weichen, damit Sie Ihr Haus auch in vielen Jahren zuverlässig, bezahlbar und
-          klimafreundlich heizen.“
-        </p>
-      </blockquote>
-      <div class="person">
-        <Foto class="portraet" name="portraet" alt={`Portrait von ${firma.inhaber}`} sizes="88px" format="1" />
-        <p>
-          <strong>{firma.inhaber}</strong><br />
-          {firma.titel}, Geschäftsführer
-        </p>
-      </div>
-      <p class="anspruch">
-        Unser Anspruch ist handwerkliche Qualität und Zuverlässigkeit in allen Bereichen, von der Heizungsanlage bis zum
-        fertigen Bad. EnTech ist als {firma.beruf} bei der {firma.kammer} eingetragen.
+      <p class="vorspann">
+        EnTech ist ein inhabergeführter Fachbetrieb für Heizung und Sanitär in Bühl. Geschäftsführer {firma.inhaber} ist
+        Diplom-Ingenieur: Bei uns plant, wer die Technik berechnen kann, und es baut, wer sein Handwerk gelernt hat.
       </p>
+      <p>
+        Wir beraten unabhängig vom Energieträger und sagen offen, welche Lösung zu Ihrem Haus passt und welche nicht. Unser
+        Schwerpunkt liegt heute auf Wärmepumpen. Daneben bauen wir Pellet- und Brennwertanlagen, Solarthermie und Bäder.
+      </p>
+      <dl class="daten">
+        <div>
+          <dt class="klein">Geschäftsführer</dt>
+          <dd>{firma.titel} {firma.inhaber}</dd>
+        </div>
+        <div>
+          <dt class="klein">Gewerk</dt>
+          <dd>{firma.beruf}</dd>
+        </div>
+        <div>
+          <dt class="klein">Eingetragen bei</dt>
+          <dd>{firma.kammer}</dd>
+        </div>
+        <div>
+          <dt class="klein">Sitz</dt>
+          <dd>{firma.strasse}, {firma.ort}</dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
@@ -32,49 +39,45 @@ import { firma } from "../../data/firma";
 <style>
   .raster {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 32px var(--spalte);
     align-items: start;
   }
-  blockquote {
-    margin: 0;
-    padding-left: clamp(20px, 2.5vw, 32px);
-    border-left: 4px solid var(--rot);
-  }
-  blockquote p {
+  .vorspann {
+    margin-top: 0;
+    max-width: none;
     color: var(--tinte);
-    font-family: var(--titelschrift);
-    font-stretch: 92%;
-    font-size: clamp(1.35rem, 2.3vw, 1.85rem);
-    font-weight: 550;
-    line-height: 1.32;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+    line-height: 1.5;
   }
-  .person {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 32px;
-    line-height: 1.4;
+  .daten {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--spalte);
+    margin: 40px 0 0;
+    border-top: 2px solid var(--tinte);
   }
-  .person :global(.portraet) {
-    flex: none;
-    width: 88px;
-    border-radius: 50%;
+  .daten div {
+    padding-block: 14px 16px;
+    border-bottom: 1px solid var(--linie);
   }
-  .person strong {
-    color: var(--tinte);
-  }
-  .anspruch {
-    max-width: 38em;
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid var(--linie);
+  .daten dt {
     color: var(--leise);
+  }
+  .daten dd {
+    margin: 2px 0 0;
+    color: var(--tinte);
+    font-weight: 600;
+    line-height: 1.35;
   }
 
   @media (max-width: 900px) {
     .raster {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .daten {
       grid-template-columns: 1fr;
     }
   }

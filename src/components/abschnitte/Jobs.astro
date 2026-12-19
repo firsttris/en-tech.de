@@ -1,38 +1,48 @@
 ---
+import Foto from "../Foto.astro";
 import { firma } from "../../data/firma";
 import { stellen } from "../../data/inhalte";
 ---
 
-<section id="jobs" class="abschnitt abschnitt--nacht">
+<section id="jobs" class="jobs">
   <div class="rahmen raster">
-    <div>
+    <div class="text">
       <p class="klein marke">Arbeiten bei EnTech</p>
-      <h2>Handwerk, das gebraucht wird.</h2>
+      <h2>Ein Beruf, den keine KI ersetzt.</h2>
       <p class="vorspann">
-        Wärmepumpen, moderne Heizungen, neue Bäder: Unsere Arbeit ist gefragt, heute und in zwanzig Jahren. Dafür suchen wir
-        Leute, die gern sauber arbeiten und am Abend sehen wollen, was sie gebaut haben.
+        Eine Wärmepumpe schließt sich nicht selbst an, und kein Programm verlegt eine Fußbodenheizung. Die Wärmewende
+        braucht Leute, die sie einbauen. Wenn du mit Kopf und Händen arbeiten willst, hast du bei uns einen Beruf mit
+        Zukunft.
       </p>
 
       <ul class="gruende">
         <li>
-          <h3>Abwechslung</h3>
-          <p>Wärmepumpe, Pellets, Brennwert, Solar, Bad. Bei uns gleicht keine Baustelle der anderen.</p>
+          <h3>Sicher</h3>
+          <p>Geheizt und gebadet wird immer. Diese Arbeit geht nicht aus.</p>
         </li>
         <li>
-          <h3>Kurze Wege</h3>
-          <p>Der Chef ist Ingenieur, kennt jede Anlage und ist direkt ansprechbar.</p>
+          <h3>Abwechslungsreich</h3>
+          <p>Wärmepumpe, Pellets, Solar, Bad: Bei uns gleicht keine Baustelle der anderen.</p>
         </li>
         <li>
-          <h3>In der Region</h3>
-          <p>Unsere Baustellen liegen in {firma.region}.</p>
+          <h3>Technik von heute</h3>
+          <p>Du arbeitest an modernen Anlagen und lernst, wie man sie richtig plant und einstellt.</p>
         </li>
       </ul>
     </div>
 
-    <aside class="bewerben">
+    <Foto
+      class="bild"
+      name="fussbodenheizung"
+      alt="Frisch verlegte Rohre einer Fußbodenheizung im Rohbau"
+      sizes="(max-width: 1000px) 92vw, 480px"
+      format="4 / 3"
+    />
+
+    <div class="bewerben">
       {
         stellen.length > 0 && (
-          <>
+          <div>
             <h3>Wir suchen</h3>
             <ul class="stellen">
               {stellen.map((s) => (
@@ -42,27 +52,44 @@ import { stellen } from "../../data/inhalte";
                 </li>
               ))}
             </ul>
-          </>
+          </div>
         )
       }
-      <p class="hinweis">
-        Schicken Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen{" "}
-        {firma.email ? <>per E-Mail an <a href={`mailto:${firma.email}`}>{firma.email}</a> oder </> : null}per Post an {firma.name}, {firma.strasse}, {firma.ort}.
-      </p>
-    </aside>
+      <div>
+        <h3>So bewirbst du dich</h3>
+        <p class="hinweis">
+          Schick uns deine Bewerbung mit Lebenslauf und Zeugnissen{" "}
+          {firma.email ? <>per E-Mail an <a href={`mailto:${firma.email}`}>{firma.email}</a> oder </> : null}per Post an:
+        </p>
+        <address>{firma.name}<br />{firma.strasse}<br />{firma.ort}</address>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
+  .jobs {
+    padding-block: var(--abschnitt);
+    background: var(--blau);
+    color: #dbe6f3;
+  }
   .raster {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 48px clamp(32px, 6vw, 96px);
+    gap: clamp(40px, 5vw, 72px) clamp(32px, 6vw, 96px);
     align-items: start;
   }
   .marke {
     margin-bottom: 14px;
-    color: #f0a3a6;
+    color: var(--weiss);
+    opacity: 0.8;
+  }
+  h2,
+  h3 {
+    color: var(--weiss);
+  }
+  .vorspann {
+    color: var(--weiss);
   }
 
   .gruende {
@@ -75,7 +102,7 @@ import { stellen } from "../../data/inhalte";
   }
   .gruende li {
     padding-top: 16px;
-    border-top: 1px solid var(--linie-nacht);
+    border-top: 1px solid rgb(255 255 255 / 0.35);
   }
   .gruende h3 {
     margin-bottom: 6px;
@@ -86,7 +113,11 @@ import { stellen } from "../../data/inhalte";
   }
 
   .bewerben {
-    padding: clamp(24px, 3vw, 36px);
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px clamp(32px, 6vw, 96px);
+    padding: clamp(24px, 3vw, 40px);
     background: var(--weiss);
     border-radius: var(--radius);
     color: var(--text);
@@ -115,12 +146,23 @@ import { stellen } from "../../data/inhalte";
     font-size: 1rem;
   }
   .hinweis {
-    margin-top: 20px;
+    margin-top: 14px;
+  }
+  address {
+    margin-top: 12px;
+    color: var(--tinte);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   @media (max-width: 1000px) {
-    .raster {
+    .raster,
+    .bewerben {
       grid-template-columns: 1fr;
+    }
+    .raster :global(.bild) {
+      max-width: 480px;
     }
   }
   @media (max-width: 640px) {

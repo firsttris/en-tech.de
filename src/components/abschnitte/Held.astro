@@ -5,42 +5,47 @@ import { firma } from "../../data/firma";
 ---
 
 <section class="held">
-  <div class="rahmen held-raster">
-    <div class="held-text">
-      <p class="klein held-ort">Heizungsbau und Sanitär in Bühl</p>
-      <h1>Mehr Bad<span>.</span><br />Mehr Wärme<span>.</span></h1>
-      <p class="held-einleitung">
-        EnTech plant und baut Heizungen, die zum Haus passen – von der Wärmepumpe bis zum Pelletkessel – und Bäder, in denen
-        man gern Zeit verbringt. Beratung, Einbau und Kundendienst kommen aus einer Hand.
-      </p>
-      <div class="held-aktionen">
-        <a class="knopf" href={firma.telefonLink}><Icon name="telefon" size={18} /> {firma.telefon}</a>
-        <a class="pfeillink" href="#referenzen">Referenzen ansehen <Icon name="pfeil" size={18} /></a>
+  <div class="rahmen">
+    <div class="held-kopf">
+      <div>
+        <p class="klein held-ort">Wärmepumpen · Heizung · Bad in Bühl</p>
+        <h1>Mehr Bad<span>.</span><br />Mehr Wärme<span>.</span></h1>
+      </div>
+      <div class="held-seite">
+        <p class="held-einleitung">
+          EnTech ist Ihr Fachbetrieb für Wärmepumpen, Heizungsmodernisierung und Bäder in {firma.region}. Planung, Einbau
+          und Kundendienst kommen aus einer Hand, geführt von einem Diplom-Ingenieur.
+        </p>
+        <div class="held-aktionen">
+          <a class="knopf" href={firma.telefonLink}><Icon name="telefon" size={18} /> {firma.telefon}</a>
+          <a class="pfeillink" href="#leistungen">Leistungen ansehen <Icon name="pfeil" size={18} /></a>
+        </div>
       </div>
     </div>
 
-    <figure class="held-bilder">
-      <Foto
-        class="held-bild-waerme"
-        name="waermepumpe-aussengeraet"
-        alt="Außengerät einer Wärmepumpe vor einer Wand aus Granitstelen"
-        sizes="(max-width: 900px) 82vw, 520px"
-        format="4 / 3"
-        sofort
-      />
-      <Foto
-        class="held-bild-bad"
-        name="dusche-1"
-        alt="Geflieste Dusche mit Trennwand aus Echtglas"
-        sizes="(max-width: 900px) 40vw, 250px"
-        format="3 / 4"
-        sofort
-      />
-      <figcaption>Aus unseren Projekten: Wärmepumpe mit Fußbodenheizung, Echtglas-Duschtrennwand</figcaption>
-    </figure>
-  </div>
+    <div class="held-bilder">
+      <a class="held-bild" href="#waermepumpe">
+        <Foto
+          name="waermepumpe-aussengeraet"
+          alt="Außengerät einer Wärmepumpe vor einer Wand aus Granitstelen"
+          sizes="(max-width: 700px) 92vw, 600px"
+          format="4 / 3"
+          sofort
+        />
+        <span class="held-etikett">Wärme <Icon name="pfeil" size={18} /></span>
+      </a>
+      <a class="held-bild" href="#bad">
+        <Foto
+          name="dusche-1"
+          alt="Geflieste Dusche mit Trennwand aus Echtglas"
+          sizes="(max-width: 700px) 92vw, 600px"
+          format="4 / 3"
+          sofort
+        />
+        <span class="held-etikett">Bad <Icon name="pfeil" size={18} /></span>
+      </a>
+    </div>
 
-  <div class="rahmen">
     <dl class="eckdaten">
       <div>
         <dt class="klein">Inhabergeführt</dt>
@@ -60,74 +65,85 @@ import { firma } from "../../data/firma";
 
 <style>
   .held {
-    padding-top: clamp(40px, 6vw, 88px);
+    padding-top: clamp(36px, 5vw, 72px);
   }
-  .held-raster {
+  .held-kopf {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: var(--spalte);
-    align-items: center;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 28px var(--spalte);
+    align-items: end;
   }
 
   .held-ort {
     color: var(--blau);
   }
   h1 {
-    margin-top: 0.28em;
-    font-size: clamp(3.3rem, 8.6vw, 7.25rem);
-    font-stretch: 80%;
+    margin-top: 0.22em;
+    font-size: clamp(3.3rem, 9.2vw, 8rem);
+    font-stretch: 78%;
     font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -0.025em;
+    line-height: 0.9;
+    letter-spacing: -0.028em;
   }
   h1 span {
     color: var(--rot);
   }
+  .held-seite {
+    padding-bottom: 0.6rem;
+  }
   .held-einleitung {
-    max-width: 31em;
-    margin-top: clamp(20px, 2.4vw, 32px);
-    font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+    font-size: clamp(1.12rem, 1.45vw, 1.28rem);
     line-height: 1.5;
   }
   .held-aktionen {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 32px;
-    margin-top: clamp(24px, 3vw, 40px);
+    gap: 14px 28px;
+    margin-top: 24px;
   }
 
-  /* Zwei Fotos, das Bad-Bild überlappt das Wärme-Bild */
+  /* Zwei gleich große Bilder: die beiden Hälften des Firmenslogans */
   .held-bilder {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    margin: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 1.6vw, 24px);
+    margin-top: clamp(36px, 5vw, 64px);
   }
-  .held-bilder :global(.held-bild-waerme) {
-    grid-column: 1 / 11;
-    grid-row: 1;
+  .held-bild {
+    position: relative;
+    display: block;
+    color: var(--weiss);
+    text-decoration: none;
   }
-  .held-bilder :global(.held-bild-bad) {
-    grid-column: 8 / 13;
-    grid-row: 1 / 3;
-    align-self: end;
-    box-shadow: 0 0 0 8px var(--papier);
+  .held-bild :global(img) {
+    transition: transform 0.5s ease;
   }
-  figcaption {
-    grid-column: 1 / 8;
-    grid-row: 2;
-    padding-top: 12px;
-    padding-right: 20px;
-    font-size: 0.92rem;
-    line-height: 1.4;
-    color: var(--leise);
+  .held-bild:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .held-etikett {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px 11px;
+    background: var(--tinte);
+    border-top-right-radius: var(--radius);
+    font-family: var(--titelschrift);
+    font-stretch: 88%;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1;
   }
 
   .eckdaten {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0 var(--spalte);
-    margin: clamp(48px, 7vw, 96px) 0 0;
+    margin: clamp(28px, 3.5vw, 48px) 0 0;
     border-top: 2px solid var(--tinte);
   }
   .eckdaten div {
@@ -144,9 +160,8 @@ import { firma } from "../../data/firma";
   }
 
   @media (max-width: 900px) {
-    .held-raster {
+    .held-kopf {
       grid-template-columns: 1fr;
-      gap: 40px;
     }
     h1 {
       font-size: clamp(3.3rem, 16.5vw, 6.5rem);
@@ -162,6 +177,11 @@ import { firma } from "../../data/firma";
     }
     .eckdaten div {
       padding-block: 14px;
+    }
+  }
+  @media (max-width: 700px) {
+    .held-bilder {
+      grid-template-columns: 1fr;
     }
   }
 </style>

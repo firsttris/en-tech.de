@@ -3,13 +3,13 @@
 export const leistungen = [
   {
     titel: "Wärmepumpen",
-    zeile: "Für Neubau und Bestand",
-    text: "Richtig ausgelegt, mit abgestimmter Hydraulik und einer Regelung, die zum Haus passt. Besonders sparsam in Verbindung mit einer Fußbodenheizung.",
+    zeile: "Unser Schwerpunkt",
+    text: "Wärmepumpen für Neubau und Bestand, überwiegend von WOLF. Mit Heizlastberechnung, hydraulischem Abgleich und einer Regelung, die auf Ihr Haus eingestellt ist.",
   },
   {
     titel: "Bäder",
-    zeile: "Von der Planung bis zur letzten Fuge",
-    text: "Neue Bäder und Teilsanierungen: Dusche, Waschtisch, WC, Leitungen. Geplant mit Ihnen, eingebaut von unseren Fachleuten.",
+    zeile: "Neubau und Sanierung",
+    text: "Vom neuen Duschbad bis zur Komplettsanierung. Wir planen gemeinsam mit Ihnen und bauen fachgerecht ein.",
   },
   {
     titel: "Pellets und Holz",
@@ -18,47 +18,44 @@ export const leistungen = [
   },
   {
     titel: "Gas- und Öl-Brennwert",
-    zeile: "Der Klassiker, sparsam betrieben",
-    text: "Brennwertgeräte nutzen auch die Wärme im Abgas und brauchen deutlich weniger Brennstoff als alte Standardkessel.",
+    zeile: "Modernisierung im Bestand",
+    text: "Wo eine Wärmepumpe noch nicht passt, senkt ein Brennwertgerät den Verbrauch gegenüber alten Kesseln deutlich.",
   },
   {
     titel: "Solarthermie",
     zeile: "Warmwasser vom eigenen Dach",
-    text: "Kollektoren für Warmwasser und Heizungsunterstützung, kombiniert mit Brennwertkessel oder Wärmepumpe.",
+    text: "Kollektoren für Warmwasser und Heizungsunterstützung, abgestimmt auf Speicher und Wärmeerzeuger.",
   },
   {
     titel: "Kundendienst und Wartung",
-    zeile: "Damit die Anlage läuft",
-    text: "Regelmäßige Wartung hält Ihre Heizung effizient und betriebssicher. Bei Störungen sind wir Ihr Ansprechpartner.",
+    zeile: "Für Anlagen, die wir kennen",
+    text: "Regelmäßige Wartung hält die Anlage sparsam und betriebssicher. Bei einer Störung kommt jemand, der Ihre Heizung kennt.",
   },
 ];
 
 export const waermepumpePunkte = [
-  { titel: "Heizlast und Auslegung", text: "Wir berechnen, wie viel Wärme Ihr Haus wirklich braucht. Nicht zu groß, nicht zu klein." },
+  { titel: "Heizlast berechnen", text: "Wir ermitteln, wie viel Wärme Ihr Haus braucht. Danach richtet sich die Größe der Wärmepumpe." },
   { titel: "Bestand prüfen", text: "Heizkörper, Vorlauftemperatur, Warmwasser: Wir zeigen, was bleiben kann und was angepasst werden sollte." },
-  { titel: "Hydraulik und Regelung", text: "Sauber abgeglichen und eingestellt, damit die Anlage sparsam und leise arbeitet." },
-  { titel: "Förderung", text: "Wir sagen Ihnen, welche Fördermöglichkeiten es für Ihr Vorhaben aktuell gibt." },
+  { titel: "Hydraulik abstimmen", text: "Speicher, Pumpen und Heizkreise werden abgeglichen, die Regelung auf Ihr Haus eingestellt." },
+  { titel: "Förderung nutzen", text: "Wir nennen Ihnen die Zuschüsse, die es für Ihr Vorhaben aktuell gibt." },
 ];
 
-/** Projekte und Titel stammen von der bisherigen Seite en-tech.de. */
-export const referenzen: { foto: string; titel: string; art: string; alt: string; hoch?: boolean }[] = [
-  { foto: "heizkreisverteiler", titel: "Wärmepumpe mit Fußbodenheizung", art: "Wärmepumpe", alt: "Heizkreisverteiler einer Fußbodenheizung mit angeschlossenen Rohren" },
-  { foto: "kaminofen", hoch: true, titel: "Kaminofen mit Edelstahlkamin", art: "Holz", alt: "Kaminofen mit Sichtfenster und Holzfach in einem Wohnraum" },
-  { foto: "waermepumpe-garten", titel: "Wärmepumpe", art: "Wärmepumpe", alt: "Außengerät einer Wärmepumpe im Garten vor einer Hauswand" },
+/** Eigene Projekte von EnTech. Fotos und Titel stammen von der bisherigen Seite en-tech.de. */
+export const referenzen: { foto: string; titel: string; art: string; alt: string }[] = [
+  { foto: "heizraum-waermepumpe", titel: "Wärmepumpe mit Fußbodenheizung", art: "Wärmepumpe", alt: "Heizraum mit Speicher und gedämmten Rohrleitungen" },
+  { foto: "heizkreisverteiler", titel: "Heizkreisverteiler der Fußbodenheizung", art: "Wärmepumpe", alt: "Heizkreisverteiler einer Fußbodenheizung mit angeschlossenen Rohren" },
+  { foto: "waermepumpe-garten", titel: "Wärmepumpe im Bestand", art: "Wärmepumpe", alt: "Außengerät einer Wärmepumpe im Garten vor einer Hauswand" },
   { foto: "pelletkessel", titel: "Pelletheizung mit Pelletbunker", art: "Pellets", alt: "Gelber Pelletkessel mit Saugschläuchen im Heizraum" },
   { foto: "solarkollektoren", titel: "Ölbrennwertanlage mit Solaranlage", art: "Solarthermie", alt: "Solarkollektoren auf einem dunklen Ziegeldach" },
-  { foto: "dusche-3", hoch: true, titel: "Echtglas-Duschtrennwand", art: "Bad", alt: "Geflieste Dusche mit Trennwand aus Echtglas" },
-  { foto: "fussbodenheizung", titel: "Wärmepumpe mit Fußbodenheizung", art: "Wärmepumpe", alt: "Frisch verlegte Rohre einer Fußbodenheizung im Rohbau" },
-  { foto: "oelbrennwert", titel: "Ölbrennwertanlage mit Solaranlage", art: "Öl-Brennwert", alt: "Öl-Brennwertkessel mit Speicher und gedämmten Rohrleitungen" },
   { foto: "gas-kompaktgeraet", titel: "Gas-Kompaktgerät mit Schichtladespeicher", art: "Gas-Brennwert", alt: "Bedienfeld eines Gas-Kompaktgeräts" },
 ];
 
 export const ablauf = [
-  { titel: "Gespräch", text: "Sie rufen an. Wir klären, worum es geht und was Ihnen wichtig ist." },
-  { titel: "Termin vor Ort", text: "Wir sehen uns Haus, Heizung oder Bad an und nehmen Maß." },
-  { titel: "Angebot", text: "Sie erhalten ein nachvollziehbares Angebot ohne Überraschungen." },
-  { titel: "Einbau", text: "Unsere Fachleute bauen sauber ein und erklären Ihnen die Anlage." },
-  { titel: "Betreuung", text: "Wir bleiben Ihr Ansprechpartner für Wartung und Kundendienst." },
+  { titel: "Erstgespräch", text: "Sie schildern Ihr Vorhaben. Wir klären, was Sie brauchen und was möglich ist." },
+  { titel: "Termin vor Ort", text: "Wir nehmen Haus, Heizung oder Bad auf und messen, was für die Planung nötig ist." },
+  { titel: "Angebot", text: "Sie erhalten ein Angebot mit allen Positionen, verständlich erklärt." },
+  { titel: "Einbau", text: "Unsere Monteure bauen termingerecht ein, nehmen in Betrieb und weisen Sie ein." },
+  { titel: "Betreuung", text: "Wartung und Kundendienst übernehmen wir auch nach der Übergabe." },
 ];
 
 /**

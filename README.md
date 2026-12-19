@@ -30,7 +30,7 @@ in `inhalte.ts` bzw. im jeweiligen Abschnitt eintragen. Ein gleichnamiges Bild e
 
 - **Fotos:** von der bisherigen Seite en-tech.de (Referenzgalerie, ca. 2010). Die Originale sind nur 600 × 450 px groß
   und wurden rechnerisch auf die doppelte Größe hochskaliert (EDSR). Es wurden nur Bilder ohne erkennbare Personen und
-  Kennzeichen verwendet.
+  Kennzeichen verwendet. Alle Bilder der Seite sind eigene Projekte von EnTech, es sind keine Stockfotos enthalten.
 - **Logo:** nach der 190 px breiten Grafik der bisherigen Seite als Vektor nachgezeichnet (`src/components/Logo.astro`).
   Die Buchstabenformen sind angenähert, nicht identisch mit dem Original.
 - **Texte:** auf Grundlage der bisherigen Seite neu geschrieben. Referenztitel wurden übernommen.
@@ -39,11 +39,13 @@ in `inhalte.ts` bzw. im jeweiligen Abschnitt eintragen. Ein gleichnamiges Bild e
 
 ### Von EnTech zu bestätigen oder zu liefern
 
-- [ ] **Freigabe der Seite insgesamt** durch Herrn Kohler, insbesondere Fotos, Zitat und Portrait
+- [ ] **Freigabe der Seite insgesamt** durch Herrn Kohler, insbesondere Fotos und Texte zum Betrieb
 - [ ] **Stellenangebote:** Die drei Stellen in `src/data/inhalte.ts` (`stellen`) sind eine Annahme. Welche Stellen sind
       wirklich offen? Was bietet der Betrieb (Arbeitszeit, Bezahlung, Fahrzeug, Weiterbildung)?
-- [ ] **Anrede im Job-Bereich:** Du oder Sie? Aktuell neutral formuliert.
-- [ ] **Zitat** im Abschnitt „Der Betrieb“: aus dem alten Philosophie-Text gekürzt und umformuliert, braucht seine Zustimmung
+- [ ] **Anrede im Job-Bereich:** aktuell „du“, im Rest der Seite „Sie“. Passt das zum Betrieb?
+- [ ] **WOLF:** Die Seite nennt „überwiegend Wärmepumpen von WOLF“ (Leistungen und Wärmepumpen-Abschnitt). Bestätigen
+      lassen. Als WOLF-Fachpartner bekommt EnTech vom Hersteller Produktfotos und Logos zur Nutzung, die hier fehlen.
+- [ ] **Aussagen im Abschnitt „Der Betrieb“** bestätigen („beraten unabhängig vom Energieträger“, Schwerpunkt Wärmepumpe)
 - [ ] **Leistungen** bestätigen. Fehlt etwas (Klimaanlagen, Wohnraumlüftung, Photovoltaik, Notdienst)? Wird etwas nicht
       mehr angeboten (Öl)?
 - [ ] **Eckdaten:** Gründungsjahr, Zahl der Mitarbeiter, Meisterbetrieb, Herstellerpartner, Einzugsgebiet.
@@ -52,8 +54,12 @@ in `inhalte.ts` bzw. im jeweiligen Abschnitt eintragen. Ein gleichnamiges Bild e
       Impressum). Solange sie fehlt, nennt der Job-Bereich für Bewerbungen nur den Postweg.
 - [ ] **Öffnungszeiten** und Erreichbarkeit bei Störungen
 - [ ] **Logo als Originaldatei** (Vektor), falls vorhanden. Sonst die Nachzeichnung freigeben lassen.
-- [ ] **Neue Fotos:** Team, Fahrzeuge, aktuelle Anlagen, vor allem fertige Bäder (bisher gibt es nur eine Dusche).
-      Aktuelles Portrait von Herrn Kohler; das jetzige ist ein 200-px-Ausschnitt von der alten Seite.
+- [ ] **Bessere Fotos:** Das ist der größte Hebel für die Wirkung der Seite. Gebraucht werden vor allem
+      zwei Titelbilder im Querformat (Wärmepumpe am Haus, fertiges Bad), zwei bis drei Bäder, ein Bild von der Arbeit
+      auf der Baustelle für den Job-Bereich, dazu Team und Fahrzeuge. Quellen: eigene Handyfotos, Material von WOLF
+      oder lizenzfreie Bilder (z. B. Unsplash). Lizenzfreie Bilder nie im Abschnitt „Von uns gebaut“ verwenden.
+- [ ] **Portrait von Herrn Kohler:** Das alte Bild (200 px, ca. 2010) wird nicht mehr gezeigt. Mit einem aktuellen
+      Portrait kann der Abschnitt „Der Betrieb“ wieder ein Gesicht bekommen.
 - [ ] **Impressum und Datenschutzerklärung** prüfen lassen
 
 ### Technisch
