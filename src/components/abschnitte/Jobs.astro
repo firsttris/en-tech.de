@@ -47,9 +47,8 @@ import { stellen } from "../../data/inhalte";
         )
       }
       <p class="hinweis">
-        Schicken Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen
-        {firma.email ? <>per E-Mail an <a href={`mailto:${firma.email}`}>{firma.email}</a> oder</> : null} per Post an
-        {firma.name}, {firma.strasse}, {firma.ort}. Fragen vorab beantwortet {firma.inhaber} gern am Telefon.
+        Schicken Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen{" "}
+        {firma.email ? <>per E-Mail an <a href={`mailto:${firma.email}`}>{firma.email}</a> oder </> : null}per Post an {firma.name}, {firma.strasse}, {firma.ort}. Fragen vorab beantwortet {firma.inhaber} gern am Telefon.
       </p>
       <a class="knopf" href={firma.telefonLink}><Icon name="telefon" size={18} /> {firma.telefon}</a>
     </aside>
