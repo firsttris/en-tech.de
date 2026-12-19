@@ -47,7 +47,7 @@ export const referenzen: { foto: string; titel: string; art: string; alt: string
   { foto: "waermepumpe-garten", titel: "Wärmepumpe im Bestand", art: "Wärmepumpe", alt: "Außengerät einer Wärmepumpe im Garten vor einer Hauswand" },
   { foto: "pelletkessel", titel: "Pelletheizung mit Pelletbunker", art: "Pellets", alt: "Gelber Pelletkessel mit Saugschläuchen im Heizraum" },
   { foto: "solarkollektoren", titel: "Ölbrennwertanlage mit Solaranlage", art: "Solarthermie", alt: "Solarkollektoren auf einem dunklen Ziegeldach" },
-  { foto: "gas-kompaktgeraet", titel: "Gas-Kompaktgerät mit Schichtladespeicher", art: "Gas-Brennwert", alt: "Bedienfeld eines Gas-Kompaktgeräts" },
+  { foto: "waermepumpe-aussengeraet", titel: "Wärmepumpe mit Sichtschutz aus Granit", art: "Wärmepumpe", alt: "Außengerät einer Wärmepumpe vor einer Wand aus Granitstelen" },
 ];
 
 export const ablauf = [

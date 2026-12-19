@@ -30,7 +30,18 @@ in `inhalte.ts` bzw. im jeweiligen Abschnitt eintragen. Ein gleichnamiges Bild e
 
 - **Fotos:** von der bisherigen Seite en-tech.de (Referenzgalerie, ca. 2010). Die Originale sind nur 600 × 450 px groß
   und wurden rechnerisch auf die doppelte Größe hochskaliert (EDSR). Es wurden nur Bilder ohne erkennbare Personen und
-  Kennzeichen verwendet. Alle Bilder der Seite sind eigene Projekte von EnTech, es sind keine Stockfotos enthalten.
+  Kennzeichen verwendet. Sie stehen nur im Abschnitt „Von uns gebaut“.
+- **Platzhalterfotos (Dateien `stock-*.jpg`):** fünf lizenzfreie Bilder von Unsplash für den Prototyp, zu ersetzen durch
+  eigene Fotos von EnTech. Sie zeigen keine Arbeiten von EnTech.
+
+  | Datei | Verwendet in | Unsplash-Bild |
+  | --- | --- | --- |
+  | `stock-haus.jpg` | Einstieg „Wärme“ | `photo-1600585154340-be6161a56a0c` |
+  | `stock-bad-1.jpg` | Einstieg „Bad“ | `photo-1584622650111-993a426fbf0a` |
+  | `stock-planung.jpg` | Wärmepumpe | `photo-1581092160562-40aa08e78837` |
+  | `stock-bad-2.jpg` | Bad | `photo-1604709177225-055f99402ea3` |
+  | `stock-handwerk.jpg` | Jobs | `photo-1558618666-fcd25c85cd64` |
+
 - **Logo:** nach der 190 px breiten Grafik der bisherigen Seite als Vektor nachgezeichnet (`src/components/Logo.astro`).
   Die Buchstabenformen sind angenähert, nicht identisch mit dem Original.
 - **Texte:** auf Grundlage der bisherigen Seite neu geschrieben. Referenztitel wurden übernommen.
@@ -56,8 +67,9 @@ in `inhalte.ts` bzw. im jeweiligen Abschnitt eintragen. Ein gleichnamiges Bild e
 - [ ] **Logo als Originaldatei** (Vektor), falls vorhanden. Sonst die Nachzeichnung freigeben lassen.
 - [ ] **Bessere Fotos:** Das ist der größte Hebel für die Wirkung der Seite. Gebraucht werden vor allem
       zwei Titelbilder im Querformat (Wärmepumpe am Haus, fertiges Bad), zwei bis drei Bäder, ein Bild von der Arbeit
-      auf der Baustelle für den Job-Bereich, dazu Team und Fahrzeuge. Quellen: eigene Handyfotos, Material von WOLF
-      oder lizenzfreie Bilder (z. B. Unsplash). Lizenzfreie Bilder nie im Abschnitt „Von uns gebaut“ verwenden.
+      auf der Baustelle für den Job-Bereich, dazu Team und Fahrzeuge. Aktuell stehen dort Platzhalter von Unsplash
+      (siehe „Herkunft des Materials“). Vor der Veröffentlichung ersetzen oder bewusst als Stimmungsbilder freigeben.
+      Im Einstieg unter „Wärme“ fehlt ein Bild einer Wärmepumpe, dort steht ein Wohnhaus.
 - [ ] **Portrait von Herrn Kohler:** Das alte Bild (200 px, ca. 2010) wird nicht mehr gezeigt. Mit einem aktuellen
       Portrait kann der Abschnitt „Der Betrieb“ wieder ein Gesicht bekommen.
 - [ ] **Impressum und Datenschutzerklärung** prüfen lassen
